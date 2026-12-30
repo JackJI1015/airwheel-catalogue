@@ -214,6 +214,34 @@
       display: none;
     }
 
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-select {
+      appearance: none;
+      -webkit-appearance: none;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--dark-text);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 980px;
+      padding: 8px 26px 8px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23f4f3f0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .lang-select option {
+      background: #141518;
+      color: #f4f3f0;
+    }
+
     .btn-dark {
       background: var(--ink);
       color: var(--white);
@@ -1547,7 +1575,17 @@
       <a href="#compare">Compare</a>
       <a href="#awards">Awards</a>
     </nav>
-    <a href="#distribution" class="btn btn-light" style="padding: 9px 18px; font-size: 13px;">Become a Partner</a>
+    <div class="header-actions">
+      <select id="langSelect" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="de">DE</option>
+        <option value="fr">FR</option>
+        <option value="pt">PT</option>
+        <option value="es">ES</option>
+      </select>
+      <a href="#distribution" class="btn btn-light" data-i18n="navPartner" style="padding: 9px 18px; font-size: 13px;">Become a Partner</a>
+    </div>
   </header>
 
   <!-- 1. COWBOY-STYLE CINEMATIC HERO -->
@@ -2272,7 +2310,7 @@
       btn.addEventListener('click', () => {
         document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        renderModels(btn.dataset.filter);
+        if (typeof applyLang === 'function') applyLang(currentLang); else renderModels(btn.dataset.filter);
       });
     });
     renderModels('all');
@@ -2442,6 +2480,358 @@
         fStatus.textContent = 'Clipboard unavailable — use Open Email Draft instead.';
       }
     });
+
+    // =========================================
+    // 6-LANGUAGE I18N (EN · 中文 · DE · FR · PT · ES)
+    // =========================================
+    const I18N = {
+      en: {
+        nav: ['Connected Hardware', '9-Model Lineup', 'Compare', 'Awards'],
+        navPartner: 'Become a Partner',
+        heroTitle: 'Ride Through the Terminal',
+        heroSub: '20-inch smart rideable carry-on with Apple Find My, app speed limiting, motorized extension, and a 92.5 Wh removable battery.',
+        heroCta1: 'Apply for National Exclusive Distribution',
+        heroCta2: 'Watch Brand Film · 0:32',
+        modes: ['Riding', 'Carry-On'],
+        proofKicker: 'Built for global retail',
+        proofTitle: 'A Category of Its Own on the Travel Floor',
+        proofLead: 'Airwheel combines an anodized aluminum alloy frame, hub motor drive, and removable lithium power across nine distinct models — from 20-inch smart business carry-ons to 48 L family cases and illuminated kids ride-ons.',
+        proofStats: ['Countries reached', 'Retail points worldwide', 'Enterprise patents'],
+        filmTitle: 'She Rode Her Luggage to the Top Floor',
+        filmBtn1: 'Play Full Film (0:32)',
+        filmBtn2: 'Explore All 9 Models',
+        cinemaTitle: 'Built to Move the Way You Travel',
+        lineupKicker: 'Complete catalog',
+        lineupTitle: 'Explore the Lineup',
+        filters: ['All 9 Models', '20-Inch Carry-On', 'High Power & Capacity', 'Kids Series'],
+        flagshipBadge: 'Flagship · Recommended for Distributors',
+        specLabels: ['Capacity', 'Top speed', 'Battery'],
+        viewSpecs: 'View full specs',
+        cmpKicker: 'Assortment planning',
+        cmpTitle: 'Compare Models',
+        storesTitle: 'Proven Across 4,600+ Retail Points',
+        storesCta: 'Become Our National Exclusive Partner',
+        awardsTitle: 'Award-Winning Industrial Design',
+        distKicker: 'National Exclusive Distribution',
+        distTitle: 'Become Our National Exclusive Distributor',
+        dockWa: 'WhatsApp Jack',
+        dockPdf: 'PDF Catalogue',
+        pitches: SHORT_PITCH
+      },
+      zh: {
+        nav: ['智能硬件', '9 款产品矩阵', '参数对比', '国际奖项'],
+        navPartner: '申请国家级代理',
+        heroTitle: '骑行穿越航站楼',
+        heroSub: '20 寸智能骑行登机箱，支持 Apple Find My 定位、App 限速、电动一键伸缩与 92.5 Wh 可拆卸电池。',
+        heroCta1: '申请国家级独家代理合作',
+        heroCta2: '观看品牌短片 · 0:32',
+        modes: ['骑行态', '登机拉行态'],
+        proofKicker: '面向全球高端零售渠道',
+        proofTitle: '在旅行箱包展区开辟全新智能品类',
+        proofLead: '爱尔威将铝合金骨架、轮毂电机驱动与可拆卸锂电融入 9 款差异化产品——覆盖 20 寸商务智能登机箱、48L 家庭长途箱及炫彩发光儿童骑行箱。',
+        proofStats: ['覆盖国家和地区', '全球零售网点', '企业核心专利'],
+        filmTitle: '她骑着行李箱直达顶层',
+        filmBtn1: '播放完整短片 (0:32)',
+        filmBtn2: '浏览全部 9 款型号',
+        cinemaTitle: '为现代出行方式而生',
+        lineupKicker: '完整产品目录',
+        lineupTitle: '探索全系 9 款产品',
+        filters: ['全部 9 款', '20 寸登机系列', '强动力与大容量', '儿童骑行系列'],
+        flagshipBadge: '旗舰主推 · 代理商首选',
+        specLabels: ['容量', '最高时速', '电池'],
+        viewSpecs: '查看完整参数',
+        cmpKicker: '选品与配货参考',
+        cmpTitle: '型号参数对比',
+        storesTitle: '全球 4,600+ 零售网点实景验证',
+        storesCta: '成为国家级独家代理商',
+        awardsTitle: '屡获国际工业设计大奖',
+        distKicker: '国家级独家代理合作',
+        distTitle: '成为爱尔威国家级独家代理商',
+        dockWa: 'WhatsApp 联系 Jack',
+        dockPdf: '下载目录 PDF',
+        pitches: {
+          SE3SXD: '旗舰 20 寸智能骑行登机箱，支持 Apple Find My、App 限速与 92.5 Wh 可拆卸电池。',
+          SE3SX: '约 6.6 kg 轻量化 20 寸登机箱，支持 Apple Find My + Siri 寻箱、TSA 锁与 73.26 Wh 电池。',
+          'SE3SL+': '机身减重约 200 g（不含电池约 6.6 kg），升级 92.5 Wh 更大容量可拆卸电池。',
+          SE3SL: '2025 柏林与上海设计金奖登机箱，立式侧开取物，按键/App 电动伸缩。',
+          SE3S: '250 W 强动力登机箱，最高 13 km/h、110 kg 承重，2024 伦敦设计白金奖。',
+          SE3MiniT: '26 L 更大容量立式登机箱，握把指尖加减速刹车，110 kg 承重。',
+          SE3T: '48 L 家庭长途大容量骑行箱，250 W 强动力电机 + 铝合金骨架。',
+          SQ3: '18 L 儿童骑行箱（5 km/h），三档拉杆调节，内置蓝牙音箱。',
+          SQ3S: '20 L 炫彩发光轮与箱底灯带儿童骑行箱，2025 法国与纽约设计金奖。'
+        }
+      },
+      de: {
+        nav: ['Smarte Hardware', '9 Modelle', 'Vergleich', 'Auszeichnungen'],
+        navPartner: 'Partner werden',
+        heroTitle: 'Fahren statt Laufen am Terminal',
+        heroSub: '20-Zoll Smart-Handgepäck mit Apple Find My, App-Tempolimit, elektrischem Auszug und abnehmbarem 92,5-Wh-Akku.',
+        heroCta1: 'Nationale Exklusivpartnerschaft anfragen',
+        heroCta2: 'Markenfilm ansehen · 0:32',
+        modes: ['Fahrmodus', 'Handgepäck'],
+        proofKicker: 'Für den globalen Fachhandel',
+        proofTitle: 'Eine eigene Kategorie auf der Verkaufsfläche',
+        proofLead: 'Airwheel vereint Aluminiumrahmen, Nabenmotor und abnehmbaren Akku in neun Modellen – vom 20-Zoll-Business-Trolley bis zum 48-L-Familienkoffer und Kinder-Ride-on.',
+        proofStats: ['Länder weltweit', 'Verkaufsstellen', 'Unternehmenspatente'],
+        filmTitle: 'Mit dem Koffer direkt ins Penthouse',
+        filmBtn1: 'Film abspielen (0:32)',
+        filmBtn2: 'Alle 9 Modelle entdecken',
+        cinemaTitle: 'Gebaut für modernes Reisen',
+        lineupKicker: 'Gesamtkatalog',
+        lineupTitle: 'Modellübersicht entdecken',
+        filters: ['Alle 9 Modelle', '20-Zoll Handgepäck', 'Power & Volumen', 'Kinder-Serie'],
+        flagshipBadge: 'Flaggschiff · Empfohlen für Händler',
+        specLabels: ['Volumen', 'Höchstgeschw.', 'Akku'],
+        viewSpecs: 'Alle Details',
+        cmpKicker: 'Sortimentsplanung',
+        cmpTitle: 'Modelle vergleichen',
+        storesTitle: 'Bewährt an 4.600+ Verkaufsstellen',
+        storesCta: 'Nationaler Exklusivpartner werden',
+        awardsTitle: 'Preisgekröntes Industriedesign',
+        distKicker: 'Nationale Exklusivdistribution',
+        distTitle: 'Werden Sie unser nationaler Exklusivdistributor',
+        dockWa: 'WhatsApp Jack',
+        dockPdf: 'PDF-Katalog',
+        pitches: {
+          SE3SXD: 'Flaggschiff 20" Smart-Trolley mit Apple Find My, App-Tempolimit & 92,5 Wh Akku.',
+          SE3SX: 'Leichter ~6,6 kg 20"-Trolley mit Apple Find My + Siri, TSA-Schloss & 73,26 Wh Akku.',
+          'SE3SL+': 'Ca. 200 g leichteres Chassis (~6,6 kg netto) mit größerem 92,5 Wh Akku.',
+          SE3SL: 'Berlin & Shanghai Design Gold 2025 mit Frontöffnung und elektrischem Auszug.',
+          SE3S: '250 W Power-Trolley bis 13 km/h und 110 kg Traglast; London Design Platinum.',
+          SE3MiniT: 'Erweiterte 26 L Kapazität mit Fingerspitzen-Steuerung und 110 kg Traglast.',
+          SE3T: '48 L Familien- und Langstreckenkoffer mit 250 W Motor und Alurahmen.',
+          SQ3: '18 L Kinder-Ride-on (5 km/h) mit 3-stufigem Griff und Bluetooth-Lautsprecher.',
+          SQ3S: '20 L Kinder-Ride-on mit beleuchteten Rädern und Unterboden-LED.'
+        }
+      },
+      fr: {
+        nav: ['Matériel connecté', '9 Modèles', 'Comparer', 'Prix'],
+        navPartner: 'Devenir Partenaire',
+        heroTitle: 'Traversez le terminal en roulant',
+        heroSub: 'Valise cabine 20" motorisée avec Apple Find My, limiteur via app, extension électrique et batterie amovible 92,5 Wh.',
+        heroCta1: 'Candidater comme distributeur exclusif national',
+        heroCta2: 'Voir le film · 0:32',
+        modes: ['Conduite', 'Cabine'],
+        proofKicker: 'Conçu pour le retail mondial',
+        proofTitle: 'Une catégorie à part entière en magasin',
+        proofLead: 'Airwheel réunit châssis en alliage d’aluminium, moteur moyeu et batterie amovible sur neuf modèles — du bagage cabine 20" au format familial 48 L et gamme enfant.',
+        proofStats: ['Pays couverts', 'Points de vente', 'Brevets déposés'],
+        filmTitle: 'Elle a rejoint le penthouse sur sa valise',
+        filmBtn1: 'Voir le film (0:32)',
+        filmBtn2: 'Voir les 9 modèles',
+        cinemaTitle: 'Pensé pour votre façon de voyager',
+        lineupKicker: 'Catalogue complet',
+        lineupTitle: 'Découvrir la gamme',
+        filters: ['Les 9 modèles', 'Cabine 20"', 'Puissance & Volume', 'Série Enfant'],
+        flagshipBadge: 'Phare · Recommandé distributeurs',
+        specLabels: ['Capacité', 'Vitesse max', 'Batterie'],
+        viewSpecs: 'Voir les specs',
+        cmpKicker: 'Planification de gamme',
+        cmpTitle: 'Comparer les modèles',
+        storesTitle: 'Présent dans plus de 4 600 points de vente',
+        storesCta: 'Devenir partenaire exclusif national',
+        awardsTitle: 'Design industriel primé à l’international',
+        distKicker: 'Distribution exclusive nationale',
+        distTitle: 'Devenez notre distributeur exclusif national',
+        dockWa: 'WhatsApp Jack',
+        dockPdf: 'Catalogue PDF',
+        pitches: {
+          SE3SXD: 'Valise cabine 20" phare avec Apple Find My, limiteur app et batterie amovible 92,5 Wh.',
+          SE3SX: 'Cabine légère ~6,6 kg avec Apple Find My + Siri, serrure TSA et batterie 73,26 Wh.',
+          'SE3SL+': 'Châssis allégé d’env. 200 g (~6,6 kg net) avec batterie amovible 92,5 Wh.',
+          SE3SL: 'Or Berlin & Shanghai Design 2025, ouverture latérale verticale et extension motorisée.',
+          SE3S: 'Moteur 250 W jusqu’à 13 km/h et 110 kg de charge ; London Design Platinum.',
+          SE3MiniT: 'Volume cabine élargi 26 L avec commande au guidon et charge 110 kg.',
+          SE3T: 'Grand format familial 48 L avec moteur 250 W et cadre en alliage d’aluminium.',
+          SQ3: 'Valise enfant 18 L (5 km/h) avec poignée 3 niveaux et haut-parleur Bluetooth.',
+          SQ3S: 'Valise enfant 20 L avec roues lumineuses et éclairage LED sous châssis.'
+        }
+      },
+      pt: {
+        nav: ['Hardware Inteligente', '9 Modelos', 'Comparar', 'Prêmios'],
+        navPartner: 'Seja Parceiro',
+        heroTitle: 'Atravesse o terminal pilotando',
+        heroSub: 'Mala de bordo 20" motorizada com Apple Find My, limite de velocidade por app, extensão elétrica e bateria removível de 92,5 Wh.',
+        heroCta1: 'Solicitar Distribuição Exclusiva Nacional',
+        heroCta2: 'Assistir Filme · 0:32',
+        modes: ['Pilotar', 'Mala de Bordo'],
+        proofKicker: 'Feito para o varejo global',
+        proofTitle: 'Uma categoria própria no varejo de viagem',
+        proofLead: 'A Airwheel combina estrutura em liga de alumínio, motor no cubo e bateria removível em nove modelos — de malas executivas 20" a malas familiares de 48 L e linha infantil.',
+        proofStats: ['Países alcançados', 'Pontos de venda', 'Patentes da empresa'],
+        filmTitle: 'Ela chegou à cobertura pilotando a mala',
+        filmBtn1: 'Assistir Filme (0:32)',
+        filmBtn2: 'Ver todos os 9 modelos',
+        cinemaTitle: 'Feito para acompanhar sua viagem',
+        lineupKicker: 'Catálogo completo',
+        lineupTitle: 'Explore a Linha',
+        filters: ['Todos os 9', 'Bordo 20"', 'Potência & Capacidade', 'Linha Infantil'],
+        flagshipBadge: 'Destaque · Recomendado p/ Distribuidores',
+        specLabels: ['Capacidade', 'Vel. máx.', 'Bateria'],
+        viewSpecs: 'Ver ficha completa',
+        cmpKicker: 'Planejamento de mix',
+        cmpTitle: 'Comparar Modelos',
+        storesTitle: 'Presente em mais de 4.600 pontos de venda',
+        storesCta: 'Seja nosso Distribuidor Exclusivo Nacional',
+        awardsTitle: 'Design Industrial Premiado',
+        distKicker: 'Distribuição Exclusiva Nacional',
+        distTitle: 'Torne-se nosso Distribuidor Exclusivo Nacional',
+        dockWa: 'WhatsApp Jack',
+        dockPdf: 'Catálogo PDF',
+        pitches: {
+          SE3SXD: 'Modelo topo 20" com Apple Find My, limite de velocidade por app e bateria 92,5 Wh.',
+          SE3SX: 'Leve (~6,6 kg) de 20" com Apple Find My + Siri, trava TSA e bateria 73,26 Wh.',
+          'SE3SL+': 'Chassi ~200 g mais leve (~6,6 kg líq.) com bateria removível de 92,5 Wh.',
+          SE3SL: 'Ouro em Berlim & Xangai 2025, abertura lateral vertical e extensão motorizada.',
+          SE3S: 'Motor 250 W até 13 km/h e 110 kg de carga; London Design Platinum.',
+          SE3MiniT: 'Cabine ampliada de 26 L com controle no guidão e suporte de 110 kg.',
+          SE3T: '48 L para viagens longas e família com motor 250 W e estrutura em alumínio.',
+          SQ3: 'Infantil 18 L (5 km/h) com alça em 3 níveis e caixa de som Bluetooth.',
+          SQ3S: 'Infantil 20 L com rodas iluminadas e faixa LED inferior.'
+        }
+      },
+      es: {
+        nav: ['Hardware Inteligente', '9 Modelos', 'Comparar', 'Premios'],
+        navPartner: 'Ser Socio',
+        heroTitle: 'Recorre la terminal sobre tu maleta',
+        heroSub: 'Maleta de cabina 20" motorizada con Apple Find My, límite de velocidad por app, extensión eléctrica y batería extraíble de 92,5 Wh.',
+        heroCta1: 'Solicitar Distribución Exclusiva Nacional',
+        heroCta2: 'Ver Video · 0:32',
+        modes: ['Conducir', 'Cabina'],
+        proofKicker: 'Diseñada para el retail global',
+        proofTitle: 'Una categoría propia en el punto de venta',
+        proofLead: 'Airwheel une marco de aleación de aluminio, motor integrado y batería extraíble en nueve modelos: desde cabinas 20" hasta maletas familiares de 48 L y serie infantil.',
+        proofStats: ['Países presentes', 'Puntos de venta', 'Patentes propias'],
+        filmTitle: 'Llegó al penthouse conduciendo su maleta',
+        filmBtn1: 'Ver Video (0:32)',
+        filmBtn2: 'Explorar los 9 modelos',
+        cinemaTitle: 'Hecha para moverse como tú viajas',
+        lineupKicker: 'Catálogo completo',
+        lineupTitle: 'Explora la Colección',
+        filters: ['Los 9 modelos', 'Cabina 20"', 'Potencia y Capacidad', 'Serie Infantil'],
+        flagshipBadge: 'Insignia · Recomendado distribuidores',
+        specLabels: ['Capacidad', 'Vel. máx.', 'Batería'],
+        viewSpecs: 'Ver ficha completa',
+        cmpKicker: 'Planificación de surtido',
+        cmpTitle: 'Comparar Modelos',
+        storesTitle: 'Probada en más de 4.600 puntos de venta',
+        storesCta: 'Conviértete en Distribuidor Exclusivo',
+        awardsTitle: 'Diseño Industrial Premiado',
+        distKicker: 'Distribución Exclusiva Nacional',
+        distTitle: 'Conviértete en nuestro Distribuidor Exclusivo',
+        dockWa: 'WhatsApp Jack',
+        dockPdf: 'Catálogo PDF',
+        pitches: {
+          SE3SXD: 'Insignia 20" con Apple Find My, límite de velocidad por app y batería de 92,5 Wh.',
+          SE3SX: 'Ligera (~6,6 kg) de 20" con Apple Find My + Siri, cierre TSA y batería 73,26 Wh.',
+          'SE3SL+': 'Chasis ~200 g más ligero (~6,6 kg neto) con batería extraíble de 92,5 Wh.',
+          SE3SL: 'Oro en Berlín y Shanghái 2025, apertura lateral vertical y extensión eléctrica.',
+          SE3S: 'Motor 250 W hasta 13 km/h y 110 kg de carga; London Design Platinum.',
+          SE3MiniT: 'Cabina ampliada de 26 L con control en manillar y 110 kg de carga.',
+          SE3T: '48 L familiar y larga distancia con motor 250 W y marco de aluminio.',
+          SQ3: 'Infantil 18 L (5 km/h) con asa de 3 niveles y altavoz Bluetooth.',
+          SQ3S: 'Infantil 20 L con ruedas iluminadas y tira LED inferior.'
+        }
+      }
+    };
+
+    let currentLang = 'en';
+    const langSelect = document.getElementById('langSelect');
+
+    function applyLang(lang) {
+      if (!I18N[lang]) lang = 'en';
+      currentLang = lang;
+      const t = I18N[lang];
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      if (langSelect) langSelect.value = lang;
+      try { localStorage.setItem('airwheel_lang', lang); } catch {}
+      try {
+        const u = new URL(location.href);
+        u.searchParams.set('lang', lang);
+        history.replaceState(null, '', u.toString());
+      } catch {}
+
+      document.querySelectorAll('.nav a').forEach((a, i) => { if (t.nav[i]) a.textContent = t.nav[i]; });
+      const navPartner = document.querySelector('[data-i18n="navPartner"]');
+      if (navPartner) navPartner.textContent = t.navPartner;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroSub').textContent = t.heroSub;
+      const heroCta1 = document.querySelector('.hero .btn-signal');
+      if (heroCta1) heroCta1.textContent = t.heroCta1;
+      const heroCta2 = document.getElementById('heroWatchFilm');
+      if (heroCta2) heroCta2.textContent = t.heroCta2;
+      document.querySelectorAll('#heroModes .mode-btn').forEach((b, i) => { if (t.modes[i]) b.textContent = t.modes[i]; });
+
+      const proofSec = document.querySelectorAll('section.section-sand')[0];
+      if (proofSec) {
+        const k = proofSec.querySelector('.kicker'); if (k) k.textContent = t.proofKicker;
+        const h = proofSec.querySelector('h2'); if (h) h.textContent = t.proofTitle;
+        const p = proofSec.querySelector('.lead-copy'); if (p) p.textContent = t.proofLead;
+        proofSec.querySelectorAll('.proof-strip span').forEach((s, i) => { if (t.proofStats[i]) s.textContent = t.proofStats[i]; });
+      }
+      const filmSec = document.getElementById('film');
+      if (filmSec) {
+        const h = filmSec.querySelector('h2'); if (h) h.textContent = t.filmTitle;
+        const b1 = document.getElementById('sectionWatchFilm'); if (b1) b1.textContent = t.filmBtn1;
+        const b2 = filmSec.querySelector('a[href="#lineup"]'); if (b2) b2.textContent = t.filmBtn2;
+      }
+      const connSec = document.getElementById('connected');
+      if (connSec) {
+        const h = connSec.querySelector('h2'); if (h) h.textContent = t.cinemaTitle;
+      }
+      const lineupSec = document.getElementById('lineup');
+      if (lineupSec) {
+        const k = lineupSec.querySelector('.kicker'); if (k) k.textContent = t.lineupKicker;
+        const h = lineupSec.querySelector('h2'); if (h) h.textContent = t.lineupTitle;
+        lineupSec.querySelectorAll('.filter-pill').forEach((b, i) => { if (t.filters[i]) b.textContent = t.filters[i]; });
+      }
+      const cmpSec = document.getElementById('compare');
+      if (cmpSec) {
+        const k = cmpSec.querySelector('.kicker'); if (k) k.textContent = t.cmpKicker;
+        const h = cmpSec.querySelector('h2'); if (h) h.textContent = t.cmpTitle;
+      }
+      const storesSec = document.getElementById('stores');
+      if (storesSec) {
+        const h = storesSec.querySelector('h2'); if (h) h.textContent = t.storesTitle;
+        const a = storesSec.querySelector('a.btn'); if (a) a.textContent = t.storesCta;
+      }
+      const awardsSec = document.getElementById('awards');
+      if (awardsSec) {
+        const h = awardsSec.querySelector('h2'); if (h) h.textContent = t.awardsTitle;
+      }
+      const distSec = document.getElementById('distribution');
+      if (distSec) {
+        const k = distSec.querySelector('.kicker'); if (k) k.textContent = t.distKicker;
+        const h = distSec.querySelector('h2'); if (h) h.textContent = t.distTitle;
+      }
+      const dockWa = document.querySelector('.mobile-dock .dock-wa'); if (dockWa) dockWa.textContent = t.dockWa;
+      const dockPdf = document.querySelector('.mobile-dock .dock-pdf'); if (dockPdf) dockPdf.textContent = t.dockPdf;
+
+      // Re-render model cards with localized pitches & labels
+      const activeFilter = document.querySelector('.filter-pill.active')?.dataset.filter || 'all';
+      const list = activeFilter === 'all' ? MODELS : MODELS.filter(m => m.cat === activeFilter);
+      modelsGrid.innerHTML = list.map(m => {
+        const isFlagship = FLAGSHIP_IDS.has(m.id);
+        return `
+        <article class="model-tile ${isFlagship ? 'is-flagship' : ''}">
+          <div class="tile-img"><img src="${m.img}" alt="Airwheel ${m.name}" class="${m.zoom ? 'zoom' : ''}" loading="lazy" decoding="async"></div>
+          ${isFlagship ? `<div class="flagship-badge">${t.flagshipBadge}</div>` : ''}
+          <div class="tile-head"><h3>${m.name}</h3><span>${m.catLabel}</span></div>
+          <p class="tile-desc-compact">${(t.pitches && t.pitches[m.id]) || SHORT_PITCH[m.id] || m.hi}</p>
+          <div class="tile-specs tabular">
+            <div><span>${t.specLabels[0]}</span><strong>${m.cap}</strong></div>
+            <div><span>${t.specLabels[1]}</span><strong>${m.speed}</strong></div>
+            <div><span>${t.specLabels[2]}</span><strong>${m.bat}</strong></div>
+          </div>
+          <button class="tile-cta" data-id="${m.id}"><span>${t.viewSpecs}</span><span aria-hidden="true">&#8594;</span></button>
+        </article>`;
+      }).join('');
+    }
+
+    langSelect.addEventListener('change', () => applyLang(langSelect.value));
+    const urlLang = new URLSearchParams(location.search).get('lang');
+    const savedLang = (() => { try { return localStorage.getItem('airwheel_lang'); } catch { return null; } })();
+    applyLang(urlLang || savedLang || 'en');
   </script>
   <!-- Mobile Sticky Quick-Contact Dock -->
   <div class="mobile-dock" role="navigation" aria-label="Quick contact">
